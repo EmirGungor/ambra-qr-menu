@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ambra — Dijital Menü</title>
+  <meta name="description" content="Ambra Coffee & Kitchen dijital QR menüsü: kahvaltı, kahve, ana yemekler ve tatlılar. Alerjen, kalori ve gramaj bilgisiyle.">
+  <meta name="theme-color" content="#0f0d0b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ambra — Dijital Menü">
+  <meta property="og:description" content="Masadaki QR kodu okutun, menü cebinizde. Kahve · Mutfak · Bar">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    // Tema, dil ve açılış animasyonu tercihlerini ilk boyamadan önce uygula
+    (function (d) {
+      try {
+        var t = JSON.parse(localStorage.getItem('ambra:theme'));
+        if (t) { d.dataset.theme = t; document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#f6f1e9' : '#0f0d0b'; }
+        var l = JSON.parse(localStorage.getItem('ambra:lang'));
+        if (l) d.lang = l;
+      } catch (e) {}
+      var seen = false;
+      try { seen = !!sessionStorage.getItem('ambra:introSeen'); } catch (e) {}
+      if (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro-on', 'has-intro');
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol><symbol id="i-bean" viewBox="0 0 24 24"><path d="M10.165 6.598C9.954 7.478 9.64 8.36 9 9c-.64.64-1.521.954-2.402 1.165A6 6 0 0 0 8 22c7.732 0 14-6.268 14-14a6 6 0 0 0-11.835-1.402Z" /> <path d="M5.341 10.62a4 4 0 1 0 5.279-5.28" /></symbol><symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2" /> <path d="M14 2v2" /> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /> <path d="M6 2v2" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-droplets" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" /> <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></symbol><symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z" /></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol><symbol id="i-fish" viewBox="0 0 24 24"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /> <path d="M18 12v.5" /> <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /> <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" /> <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" /> <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></symbol><symbol id="i-hand-coins" viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /> <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 16 6 6" /> <circle cx="16" cy="9" r="2.9" /> <circle cx="6" cy="5" r="3" /></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /> <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /> <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></symbol><symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /> <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-milk" viewBox="0 0 24 24"><path d="M8 2h8" /> <path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2" /> <path d="M7 15a6.472 6.472 0 0 1 5 0 6.47 6.47 0 0 0 5 0" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol><symbol id="i-nut" viewBox="0 0 24 24"><path d="M12 4V2" /> <path d="M5 10v4a7.004 7.004 0 0 0 5.277 6.787c.412.104.802.292 1.102.592L12 22l.621-.621c.3-.3.69-.488 1.102-.592A7.003 7.003 0 0 0 19 14v-4" /> <path d="M12 4C8 4 4.5 6 4 8c-.243.97-.919 1.952-2 3 1.31-.082 1.972-.29 3-1 .54.92.982 1.356 2 2 1.452-.647 1.954-1.098 2.5-2 .595.995 1.151 1.427 2.5 2 1.31-.621 1.862-1.058 2.5-2 .629.977 1.162 1.423 2.5 2 1.209-.548 1.68-.967 2-2 1.032.916 1.683 1.157 3 1-1.297-1.036-1.758-2.03-2-3-.5-2-4-4-8-4Z" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" /> <rect width="5" height="5" x="16" y="3" rx="1" /> <rect width="5" height="5" x="3" y="16" rx="1" /> <path d="M21 16h-3a2 2 0 0 0-2 2v3" /> <path d="M21 21v.01" /> <path d="M12 7v3a2 2 0 0 1-2 2H7" /> <path d="M3 12h.01" /> <path d="M12 3h.01" /> <path d="M12 16v.01" /> <path d="M16 12h1" /> <path d="M21 12v.01" /> <path d="M12 21v-1" /></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /> <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /> <path d="M12 17.5v-11" /></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></symbol><symbol id="i-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol><symbol id="i-shrimp" viewBox="0 0 24 24"><path d="M10 2a3.28 3.28 0 003.227 1.798l6.17-.561A1 1 0 1119.614 8H8.5a6.44 6.44 0 00-5.63 9.75A6.5 6.5 0 008.5 21c1.38 0 2-.5 2.5-1" /> <path d="M10 8a8.5 8.5 0 000 8" /> <path d="M11 22c-.5-.5-1.12-1-2.5-1a1 1 0 010-5H12a7 7 0 007-7V8" /> <path d="M13 12h.01" /> <path d="M8 16c-2 0-4.5-4-4-6" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4" /> <line x1="10" x2="3" y1="4" y2="4" /> <line x1="21" x2="12" y1="12" y2="12" /> <line x1="8" x2="3" y1="12" y2="12" /> <line x1="21" x2="16" y1="20" y2="20" /> <line x1="12" x2="3" y1="20" y2="20" /> <line x1="14" x2="14" y1="2" y2="6" /> <line x1="8" x2="8" y1="10" y2="14" /> <line x1="16" x2="16" y1="18" y2="22" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10" /> <path d="M10 20c5.5-2.5.8-6.4 3-10" /> <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" /> <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" /></symbol><symbol id="i-wheat-off" viewBox="0 0 24 24"><path d="m2 22 10-10" /> <path d="m16 8-1.17 1.17" /> <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="m8 8-.53.53a3.5 3.5 0 0 0 0 4.94L9 15l1.53-1.53c.55-.55.88-1.25.98-1.97" /> <path d="M10.91 5.26c.15-.26.34-.51.56-.73L13 3l1.53 1.53a3.5 3.5 0 0 1 .28 4.62" /> <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" /> <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="m16 16-.53.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.49 3.49 0 0 1 1.97-.98" /> <path d="M18.74 13.09c.26-.15.51-.34.73-.56L21 11l-1.53-1.53a3.5 3.5 0 0 0-4.62-.28" /> <line x1="2" x2="22" y1="2" y2="22" /></symbol><symbol id="i-wheat" viewBox="0 0 24 24"><path d="M2 22 16 8" /> <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" /> <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M2 8.82a15 15 0 0 1 20 0" /> <path d="M5 12.859a10 10 0 0 1 14 0" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol></svg>
+<a class="skip-link" href="#menu" data-i18n="skip">Menüye geç</a>
+
+<!-- Açılış animasyonu -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-mark">
+    <span class="intro-word"><span style="--i:0">A</span><span style="--i:1">M</span><span style="--i:2">B</span><span style="--i:3">R</span><span style="--i:4">A</span></span>
+    <span class="intro-line"></span>
+    <span class="intro-sub" data-i18n="tagline">Kahve · Mutfak · Bar</span>
+  </div>
+</div>
+
+<!-- Masaüstü vitrin paneli (sadece geniş ekranda) -->
+<aside class="showcase" aria-label="QR">
+  <div class="showcase-inner">
+    <p class="eyebrow" data-i18n="showcaseEyebrow">Dijital QR Menü</p>
+    <h2 class="showcase-title" data-i18n-html="showcaseTitle">Masadaki kodu okutun,<br><em>menü cebinizde.</em></h2>
+    <div class="showcase-qr">
+      <div id="showcaseQr" class="qr-box" role="img" aria-label="QR"></div>
+      <p data-i18n="showcaseScan">Telefon kameranızla okutun</p>
+    </div>
+    <ul class="showcase-list">
+      <li><svg class="ic"><use href="#i-languages"/></svg><span data-i18n="sc1">Türkçe / İngilizce, tek dokunuşla</span></li>
+      <li><svg class="ic"><use href="#i-wheat-off"/></svg><span data-i18n="sc2">14 alerjen için filtre ve uyarılar</span></li>
+      <li><svg class="ic"><use href="#i-bell-ring"/></svg><span data-i18n="sc3">Masadan garson çağırma ve hesap isteme</span></li>
+      <li><svg class="ic"><use href="#i-zap"/></svg><span data-i18n="sc4">Uygulama yok, anında açılır</span></li>
+    </ul>
+    <a class="btn btn-ghost" href="qr.html"><svg class="ic"><use href="#i-printer"/></svg><span data-i18n="tableCards">Masa kartlarını gör</span></a>
+  </div>
+</aside>
+
+<div class="app" id="app">
+  <header class="topbar" id="topbar">
+    <a href="#top" class="brand-mini" aria-label="Ambra">
+      <span class="brand-mono">A</span><span class="brand-name">Ambra</span>
+    </a>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="searchBtn" type="button" data-i18n-aria="search" aria-label="Ara">
+        <svg class="ic"><use href="#i-search"/></svg>
+      </button>
+      <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Language">
+        <span id="langLabel">EN</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" data-i18n-aria="theme" aria-label="Tema">
+        <svg class="ic ic-sun"><use href="#i-sun"/></svg>
+        <svg class="ic ic-moon"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <img src="assets/img/hero.webp" alt="" width="1400" height="1600" fetchpriority="high">
+    </div>
+    <div class="hero-content">
+      <p class="eyebrow hero-anim" style="--i:0" id="heroCity">Moda, Kadıköy — İstanbul</p>
+      <h1 class="hero-title hero-anim" style="--i:1">Ambra</h1>
+      <p class="hero-tagline hero-anim" style="--i:2" data-i18n="tagline">Kahve · Mutfak · Bar</p>
+      <div class="hero-pills hero-anim" style="--i:3">
+        <span class="pill pill-status" id="statusPill"><span class="dot"></span><span id="statusText">—</span></span>
+        <span class="pill pill-table" id="tablePill" hidden><svg class="ic"><use href="#i-scan-line"/></svg><span id="tableText"></span></span>
+      </div>
+    </div>
+    <a href="#menu" class="hero-scroll" data-i18n-aria="toMenu" aria-label="Menüye in">
+      <svg class="ic"><use href="#i-chevron-down"/></svg>
+    </a>
+  </section>
+
+  <nav class="catbar" id="catbar" aria-label="Kategoriler">
+    <button class="filter-btn" id="filterBtn" type="button" data-i18n-aria="filters" aria-label="Filtreler">
+      <svg class="ic"><use href="#i-sliders-horizontal"/></svg>
+      <span class="badge" id="filterBadge" hidden>0</span>
+    </button>
+    <div class="cats" id="cats" role="list"></div>
+  </nav>
+
+  <main id="menu" tabindex="-1">
+    <div class="active-filters" id="activeFilters" hidden></div>
+
+    <section class="featured" id="featured" aria-labelledby="featuredTitle">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="featuredEyebrow">Mutfaktan</p>
+        <h2 class="section-title" id="featuredTitle" data-i18n="featuredTitle">Şefin Seçkisi</h2>
+      </div>
+      <div class="featured-track" id="featuredTrack"></div>
+    </section>
+
+    <div id="sections"></div>
+
+    <div class="empty" id="emptyState" hidden>
+      <svg class="ic"><use href="#i-search"/></svg>
+      <p data-i18n="emptyFilters">Seçtiğiniz filtrelere uyan ürün bulunamadı.</p>
+      <button class="btn btn-ghost" type="button" id="emptyClear" data-i18n="clearFilters">Filtreleri temizle</button>
+    </div>
+  </main>
+
+  <footer class="info" id="info">
+    <div class="info-brand">
+      <span class="brand-mono lg">A</span>
+      <p class="info-title">Ambra</p>
+      <p class="muted" data-i18n="tagline">Kahve · Mutfak · Bar</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3><svg class="ic"><use href="#i-clock"/></svg><span data-i18n="hours">Çalışma Saatleri</span></h3>
+        <ul class="hours" id="hoursList"></ul>
+        <p class="muted small" id="kitchenNote"></p>
+      </div>
+
+      <div class="info-card">
+        <h3><svg class="ic"><use href="#i-wifi"/></svg><span>Wi-Fi</span></h3>
+        <dl class="wifi">
+          <div><dt data-i18n="network">Ağ</dt><dd id="wifiSsid"></dd></div>
+          <div><dt data-i18n="password">Şifre</dt><dd id="wifiPass"></dd></div>
+        </dl>
+        <button class="btn btn-ghost btn-sm" type="button" id="copyWifi"><svg class="ic"><use href="#i-copy"/></svg><span data-i18n="copyPassword">Şifreyi kopyala</span></button>
+      </div>
+
+      <div class="info-card">
+        <h3><svg class="ic"><use href="#i-map-pin"/></svg><span data-i18n="contact">İletişim</span></h3>
+        <p id="addressText"></p>
+        <div class="contact-links">
+          <a class="btn btn-ghost btn-sm" id="mapLink" target="_blank" rel="noopener"><svg class="ic"><use href="#i-map-pin"/></svg><span data-i18n="directions">Yol tarifi</span></a>
+          <a class="btn btn-ghost btn-sm" id="phoneLink"><svg class="ic"><use href="#i-phone"/></svg><span data-i18n="call">Ara</span></a>
+          <a class="btn btn-ghost btn-sm" id="igLink" target="_blank" rel="noopener"><svg class="ic"><use href="#i-instagram"/></svg><span>Instagram</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="legal" id="legal">
+      <h3><svg class="ic"><use href="#i-info"/></svg><span data-i18n="legalTitle">Bilgilendirme</span></h3>
+      <ul id="legalList"></ul>
+    </div>
+
+    <div class="footer-bottom">
+      <a href="qr.html" class="demo-link"><svg class="ic"><use href="#i-qr-code"/></svg><span data-i18n="demoCta">Bu QR menüyü işletmenize uyarlayalım</span></a>
+      <p class="muted small" data-i18n="credits">Görseller: Unsplash · Tasarım demosu — Ambra kurgusal bir işletmedir.</p>
+    </div>
+  </footer>
+
+  <!-- Alt dock -->
+  <div class="dock" id="dock">
+    <button class="dock-btn" id="waiterBtn" type="button">
+      <svg class="ic"><use href="#i-bell-ring"/></svg>
+      <span data-i18n="waiter">Garson</span>
+    </button>
+    <button class="dock-list" id="listBtn" type="button">
+      <span class="dock-list-count" id="listCount">0</span>
+      <span class="dock-list-label" data-i18n="myList">Listem</span>
+      <span class="dock-list-total" id="listTotal"></span>
+    </button>
+  </div>
+</div>
+
+<!-- Ürün detayı -->
+<div class="sheet" id="itemSheet" role="dialog" aria-modal="true" aria-labelledby="itemTitle" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel">
+    <div class="sheet-grabber" aria-hidden="true"></div>
+    <button class="icon-btn sheet-close on-media" type="button" data-close data-i18n-aria="close" aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="sheet-scroll" id="itemBody"></div>
+    <div class="sheet-footer" id="itemFooter">
+      <div class="stepper" role="group" data-i18n-aria="quantity" aria-label="Adet">
+        <button type="button" class="icon-btn" id="qtyMinus" data-i18n-aria="decrease" aria-label="Azalt"><svg class="ic"><use href="#i-minus"/></svg></button>
+        <output id="qtyOut" aria-live="polite">1</output>
+        <button type="button" class="icon-btn" id="qtyPlus" data-i18n-aria="increase" aria-label="Arttır"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </div>
+      <button type="button" class="btn btn-primary btn-add" id="addBtn">
+        <span data-i18n="addToList">Listeme ekle</span>
+        <span class="btn-add-price" id="addPrice"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Listem -->
+<div class="sheet" id="listSheet" role="dialog" aria-modal="true" aria-labelledby="listTitle" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel">
+    <div class="sheet-grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="listTitle" data-i18n="myList">Listem</h2>
+      <button class="icon-btn" type="button" data-close data-i18n-aria="close" aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="sheet-hint" data-i18n="listHint">Seçtiklerinizi not alın, garsonunuza gösterin. Bu liste sipariş yerine geçmez.</p>
+    <div class="sheet-scroll" id="listBody"></div>
+    <div class="sheet-footer list-footer" id="listFooter">
+      <div class="list-total"><span data-i18n="total">Toplam</span><strong id="listSum"></strong></div>
+      <button type="button" class="btn btn-primary" id="showWaiterBtn"><svg class="ic"><use href="#i-hand-coins"/></svg><span data-i18n="showWaiter">Garsona göster</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Garson -->
+<div class="sheet" id="waiterSheet" role="dialog" aria-modal="true" aria-labelledby="waiterTitle" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel">
+    <div class="sheet-grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="waiterTitle" data-i18n="waiterTitle">Nasıl yardımcı olalım?</h2>
+      <button class="icon-btn" type="button" data-close data-i18n-aria="close" aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="sheet-hint" id="waiterTable"></p>
+    <div class="waiter-grid">
+      <button class="waiter-opt" type="button" data-call="waiter"><svg class="ic"><use href="#i-bell-ring"/></svg><span data-i18n="callWaiter">Garson çağır</span></button>
+      <button class="waiter-opt" type="button" data-call="bill"><svg class="ic"><use href="#i-receipt"/></svg><span data-i18n="askBill">Hesabı iste</span></button>
+      <button class="waiter-opt" type="button" data-call="water"><svg class="ic"><use href="#i-droplets"/></svg><span data-i18n="askWater">Su / peçete</span></button>
+      <button class="waiter-opt" type="button" data-call="card"><svg class="ic"><use href="#i-hand-coins"/></svg><span data-i18n="payCard">Kartla ödeme</span></button>
+    </div>
+    <p class="sheet-hint small" data-i18n="demoNote">Demo: gerçek işletmede bu istekler garson paneline anlık düşer.</p>
+  </div>
+</div>
+
+<!-- Filtreler -->
+<div class="sheet" id="filterSheet" role="dialog" aria-modal="true" aria-labelledby="filterTitle" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel">
+    <div class="sheet-grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="filterTitle" data-i18n="filters">Filtreler</h2>
+      <button class="icon-btn" type="button" data-close data-i18n-aria="close" aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="sheet-scroll">
+      <h3 class="filter-group-title" data-i18n="dietTitle">Beslenme tercihi</h3>
+      <div class="toggle-grid" id="dietToggles"></div>
+      <h3 class="filter-group-title" data-i18n="allergenTitle">Şunları içermesin</h3>
+      <p class="sheet-hint small" data-i18n="allergenHint">Seçtiğiniz alerjenleri içeren ürünler menüde gizlenir.</p>
+      <div class="toggle-grid" id="allergenToggles"></div>
+    </div>
+    <div class="sheet-footer">
+      <button type="button" class="btn btn-ghost" id="filterClear" data-i18n="clear">Temizle</button>
+      <button type="button" class="btn btn-primary" id="filterApply"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Arama -->
+<div class="sheet sheet-full" id="searchSheet" role="dialog" aria-modal="true" data-i18n-aria="search" aria-label="Ara" hidden>
+  <div class="sheet-panel">
+    <div class="search-head">
+      <button class="icon-btn" type="button" data-close data-i18n-aria="close" aria-label="Kapat"><svg class="ic"><use href="#i-arrow-left"/></svg></button>
+      <label class="search-field">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input type="search" id="searchInput" autocomplete="off" enterkeyhint="search" data-i18n-ph="searchPh" placeholder="Ürün, içerik ara…">
+      </label>
+    </div>
+    <div class="sheet-scroll" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- Garsona göster -->
+<div class="waiter-view" id="waiterView" role="dialog" aria-modal="true" aria-labelledby="wvTitle" hidden>
+  <div class="wv-head">
+    <div>
+      <p class="eyebrow" id="wvTable"></p>
+      <h2 id="wvTitle" data-i18n="orderNote">Sipariş notu</h2>
+    </div>
+    <button class="icon-btn" type="button" id="wvClose" data-i18n-aria="close" aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <ol class="wv-list" id="wvList"></ol>
+  <div class="wv-total"><span data-i18n="total">Toplam</span><strong id="wvSum"></strong></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/qrcode.min.js" defer></script>
+<script src="assets/js/qr.js" defer></script>
+<script src="assets/js/menu-data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
