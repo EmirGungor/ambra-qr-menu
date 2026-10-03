@@ -3,6 +3,7 @@
 Kafe ve restoranlar için hazırlanmış, mobil öncelikli, şık bir QR menü örneği.
 **Ambra** kurgusal bir “Coffee & Kitchen” işletmesidir; proje, işletmelere gösterilecek bir portföy/demo olarak tasarlandı.
 
+- **Canlı demo:** https://ambra-qr-menu.netlify.app (masa örneği: https://ambra-qr-menu.netlify.app/masa/12)
 - **Menü:** `index.html` (masa numarasıyla açmak için `?masa=12`)
 - **Masa kartları:** `qr.html` (yazdırılabilir, QR kodlu A6 kartlar)
 
