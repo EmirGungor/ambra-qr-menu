@@ -920,6 +920,20 @@ html.motion .reveal.is-in {
 }
 .demo-link:hover { background: var(--accent-soft); }
 
+.contact-card {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 24px 20px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: var(--r-lg);
+  background: var(--accent-soft);
+}
+.contact-name { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.1; }
+.contact-card a[href^="tel"], .showcase-by a { color: var(--text); font-weight: 700; text-decoration: none; }
+.contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+
 /* --------------------------------------------------------------------------
    Alt dock
    -------------------------------------------------------------------------- */
@@ -1428,7 +1442,8 @@ mark { background: var(--accent-soft); color: inherit; border-radius: 3px; paddi
   .showcase-list { display: grid; gap: 12px; }
   .showcase-list li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--text-2); }
   .showcase-list .ic { color: var(--accent); }
-  .showcase .btn { justify-self: start; }
+  .showcase-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .showcase-by { font-size: 13px; color: var(--text-2); }
 }
 
 /* --------------------------------------------------------------------------
